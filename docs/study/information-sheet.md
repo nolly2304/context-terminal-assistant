@@ -2,7 +2,7 @@
 
 **Study:** A context-based terminal assistant · **Version** 1.0, 1 December 2026
 
-**Researcher:** Oluwapelumi (Lumi) Adunola, final-year BSc Computer Science student, University of Hull · [your university email]  
+**Researcher:** Oluwapelumi (Lumi) Adunola, final-year BSc Computer Science student, University of Hull · Oluwapelumi-Oluwaseyifunmi.Adunola-2022@hull.ac.uk  
 **Supervisor:** Jan Springer, Computer Science, University of Hull · j.p.springer@hull.ac.uk
 
 You are invited to take part in a student research project. Please read this sheet before deciding. Ask me anything that is unclear, and take as much time as you need.
@@ -67,5 +67,5 @@ This is a low-risk student project. The University of Hull's ethics checklist wa
 
 ## Contacts
 
-Questions about the study: Lumi Adunola, [your university email].
+Questions about the study: Lumi Adunola, Oluwapelumi-Oluwaseyifunmi.Adunola-2022@hull.ac.uk.
 Concerns you would rather raise with someone else: Jan Springer, j.p.springer@hull.ac.uk.
