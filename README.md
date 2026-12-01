@@ -25,7 +25,8 @@ src/cta/analysis/   usage-pattern analysis and baseline predictors (P1)
 tests/              unit tests, run by CI on every push
 scripts/            dataset download helpers and the context loggers (zsh and bash)
 bench/              performance measurements (e.g. engine latency)
-docs/               requirements, analysis results, decision log
+docs/               requirements, analysis, decisions, technology selection
+docs/study/         blank information sheet, consent form and questionnaire (signed forms are never stored here)
 retros/             a short retrospective at the end of each two-week iteration
 data/               local datasets only — ignored by Git, never committed
 ```
