@@ -1,20 +1,15 @@
 # Requirements specification
 
-**Project:** LBS-26-1112 Context-based Terminal Assistant · **Objective:** P1 · **Status:** draft v0.4, 19 Nov 2026, for agreement with Jan Springer
+**Project:** LBS-26-1112 Context-based Terminal Assistant · **Objective:** P1 · **Status:** v0.5, 1 Dec 2026, approved by Jan Springer subject to the amendments below
 
 Priorities use MoSCoW: **Must** (needed for the project to succeed), **Should** (expected, but the project still succeeds without it), **Could** (only if time allows), **Won't** (out of scope). Each requirement traces to a PDD objective and to a delivery stage (§2). Evidence refers to the [usage-pattern analysis](analysis/usage-patterns.md).
 
-## Changes since v0.3, following the feedback and meeting of 19 Nov
+## Changes since v0.4, following the feedback of 26 Nov
 
-1. **Targets** are now relative to the baselines measured in Task 3, and "fixed before any experiment" is dropped. Comparisons with other tools are reported but are not success criteria (§10, §12).
-2. **Should items inside the core** (F3, F8, F9, F14) can be dropped; only the core's Must items cannot (§2).
-3. **Secondary objectives** move to after the offline evaluation: 29 March – 9 April, only if on track (§2).
-4. **Command parsing (F6)** now adds subcommand awareness to POSIX option parsing, for tools such as `nmcli`, `git` and `docker`.
-5. **zsh-autosuggestions' `match_prev_cmd` strategy** is measured and is now the comparison for the previous-command signal C2 (§7, §9).
-6. **Server installs (N6)** state the need for sudo and how a shared server is handled.
-7. **KYPO** is stated to stand for the newcomer case, not long-term use (§6, C3).
-8. **Dates:** the user study runs 1–19 March, before Easter; P1 is about a week late; P2 is still due 27 November (§2).
-9. **Volunteers (§8):** as agreed in the meeting, volunteers share summary results only, sign a consent form, and answer a short questionnaire. The costs of this design are stated.
+1. **Candidate technologies** for P2 are listed in a new §13, including data storage.
+2. **F10 is split** into AI re-ranking (F10, Must) and on-request AI generation (F20, Should), so each can be built and evaluated separately.
+3. **Volunteers are beneficial, not essential**: the project can be fully evaluated on the public datasets and my own logged data (§6, §8).
+4. **The 3 percentage-point target is justified** with figures from Task 3 (§12).
 
 ## 1. Users and situations
 
@@ -30,12 +25,12 @@ The **core** is what must be delivered and evaluated for the project to succeed.
 
 | Stage | What it adds | Planned | If late |
 |---|---|---|---|
-| **Core** | Zsh on a local Linux machine: recording with context (F1); traditional engine with whole-line, word-by-word and next-word prediction (F5–F7); inline suggestions as you type, plus Tab completion (F2, F3, F4); AI re-ranking and on-request generation (F10, F11); privacy controls (F12); offline evaluation with the replay harness (P3, P7); heuristic evaluation and user study run on the core (P8) | Iterations 1–3, 30 Nov – 19 Feb | Cannot be dropped |
+| **Core** | Zsh on a local Linux machine: recording with context (F1); traditional engine with whole-line, word-by-word and next-word prediction (F5–F7); inline suggestions as you type, plus Tab completion (F2, F3, F4); AI re-ranking (F10, F11) and on-request generation (F20); privacy controls (F12); offline evaluation with the replay harness (P3, P7); heuristic evaluation and user study run on the core (P8) | Iterations 1–3, 30 Nov – 19 Feb | Cannot be dropped |
 | **Stage 2** | macOS (N8). Zsh is the default shell there, so this is mainly testing | Iteration 4, by 26 Feb | Linux only |
 | **Stage 3** | Use on a remote Linux server over SSH, with zsh installed on the server (F18, N6) | Iteration 4, by 26 Feb | Described as future work; user study runs on a local Linux VM |
 | **Stage 4** | Bash (F19): the context logger already supports bash; suggestions through a key binding and Tab completion, and inline via ble.sh | Only if ahead, by 26 Mar | Bash users can still contribute data through the logger |
 
-Inside the core, only the Must requirements cannot be dropped. Its Should items (F3, F8, F9, F14) are dropped first if the core runs late.
+Inside the core, only the Must requirements cannot be dropped. Its Should items (F3, F8, F9, F14, F20) are dropped first if the core runs late.
 
 | Key dates | |
 |---|---|
@@ -60,7 +55,7 @@ Inside the core, only the Must requirements cannot be dropped. Its Should items 
 | F7 | Predict the next word from the words typed so far with an n-gram language model over command words, e.g. after `nmcli device wifi` suggest `connect` or `list` | Must | Core | P4 |
 | F8 | Context-aware history recall: a better Ctrl+R that ranks past commands by relevance to the current context, using the shell history file and the local store | Should | Core | P4 |
 | F9 | Suggest a likely next command at an empty prompt | Should | Core | P4 |
-| F10 | AI component (a small language model) **re-ranks** the traditional engine's top candidates, and **generates** a command only when the user asks with a key binding. It never generates on every keystroke | Must | Core | P5 |
+| F10 | AI re-ranking: a small language model re-orders the traditional engine's top candidates. It is used only if ready in time (N2) and never delays the traditional suggestion | Must | Core | P5 |
 | F11 | AI component runs locally by default; a hosted model is used only after the user opts in, and only after secrets are redacted | Must | Core | P5 |
 | F12 | Let the user exclude directories or commands from recording, pause recording, and delete all stored data with one command | Must | Core | P6 |
 | F13 | Each predictor and context signal can be switched on or off by configuration, for evaluation | Must | Core | P3, P7 |
@@ -70,6 +65,7 @@ Inside the core, only the Must requirements cannot be dropped. Its Should items 
 | F17 | fish, PowerShell or Windows support | Won't | — | — |
 | F18 | Install and run entirely on a remote Linux server, as described in §5 | Should | 3 | P6 |
 | F19 | Bash support: suggestions through a readline key binding and Tab completion (`complete`), and inline via ble.sh | Could | 4 | P6 |
+| F20 | On-request AI generation: when the user presses a key, a small language model writes a command from what has been typed and the context. It never generates on every keystroke | Should | Core | P5 |
 
 ## 4. Non-functional requirements
 
@@ -112,6 +108,8 @@ Over SSH, only the normal terminal traffic crosses the connection: keystrokes on
 
 **Consequence for risk R4.** The context comparison in P7 can test directory, host and time on 227 public users, but exit status and Git state only on my own logged use plus volunteers. R4 (too little or unrepresentative data) is raised from likelihood 3 to 4 (score 16). Mitigation: the context logger (`scripts/cta-log.zsh`, with a bash version) runs on my machines from now, giving about five months of data before P7, and volunteers are recruited in December. Contingency: report exit status and Git state as a single-user case study, and say so.
 
+**Volunteers are beneficial, not essential.** Every evaluation in P7 can be run on the public datasets and my own logged data alone. Volunteers widen the evidence for exit status and Git state; if few or none take part, those signals are reported as a single-user case study and nothing else changes.
+
 ## 7. Candidate context signals
 
 | # | Signal | Recorded by | Evidence so far | Decision |
@@ -129,7 +127,7 @@ Over SSH, only the normal terminal traffic crosses the connection: keystrokes on
 
 - **Released (public repository):** code, the replay harness, download scripts for the public datasets, and aggregate results only. The public datasets themselves are not redistributed; anyone can download them from their original sources.
 - **Never released or submitted:** my own logs and any volunteer's history. They stay on the owner's machine or on university-approved storage, are not in the repository, and are deleted by September 2027. The PDD's "anonymised datasets" deliverable is replaced by "the replay harness and aggregate results".
-- **Volunteers (agreed 19 Nov):** volunteers run the logger and the replay harness on their own machine and send me only the summary results (accuracy and keystrokes saved per signal), never their commands. They are participants, so they sign a consent form, and they answer a short questionnaire (the 10-item System Usability Scale plus a few questions on whether the assistant helped).
+- **Volunteers (agreed 19 Nov; beneficial, not essential, see §6):** volunteers run the logger and the replay harness on their own machine and send me only the summary results (accuracy and keystrokes saved per signal), never their commands. They are participants, so they sign a consent form, and they answer a short questionnaire (the 10-item System Usability Scale plus a few questions on whether the assistant helped).
 - **Costs of this design:** I cannot inspect or re-analyse volunteer data; a bug in the harness means every volunteer must rerun it; and examiners cannot reproduce volunteer results. To reduce these, the harness is tested on the public datasets before it goes to volunteers, each result file records the harness version, volunteers keep their logs until the project ends so they can rerun it, and volunteer results are reported separately from the public-data results, which examiners can reproduce.
 
 ## 9. Baselines
@@ -170,8 +168,27 @@ Targets are relative to the baselines measured in Task 3 (§9). All baselines ar
 |---|---|---|
 | Keystrokes saved, traditional engine (P4) | 29.9–30.1% (word-by-word by position) | At least 3 pp more than the strongest baseline, with the interval excluding zero |
 | Next-command top-1 at an empty prompt (F9) | 11.2% (sequence model); 7.7% (`match_prev_cmd`) | Engine at least matches the sequence model |
-| AI component (hybrid vs traditional engine) | — | The difference is the research question: reported with its interval. A measured null result is a valid outcome |
+| AI re-ranking, F10 (hybrid vs traditional engine) | — | The difference is the research question: reported with its interval. A measured null result is a valid outcome |
+| AI generation, F20 | — | Share of example tasks (§11) where the generated command is correct, reported descriptively |
 | Each context signal (C3–C6) | — | Effect reported with its interval; no target set |
 | Latency | — | As N1 and N2 |
 | Privacy | — | As N3 and N4 |
 | Usability | Plain zsh | SUS ≥ 68; fewer keystrokes and shorter task times than plain zsh (descriptive) |
+
+**Why 3 percentage points.** On KYPO, once word-by-word completion is added, the existing ranking methods differ from each other by at most 0.2 pp (not significant), so further gains have to come from better word prediction: the subcommand-aware parser (F6) and the n-gram model (F7). With 227 users, a paired difference of about 0.2–0.3 pp is already statistically detectable, so detection is not the limit; the target is about practical value. 3 pp is a tenth more than the 30% the strongest baseline saves, and on the average KYPO command of 23 characters it is about 0.7 fewer keystrokes per command, which a user would notice. A smaller improvement that is statistically significant is still reported as a positive, but partial, result. The target is not a condition for the project's success (§10).
+
+## 13. Candidate technologies (P2)
+
+Investigated in P2. The comparison, measurements and decisions are in [technology-selection.md](technology-selection.md).
+
+| Component | Candidates investigated | Outcome of P2 |
+|---|---|---|
+| Shell integration | Own zsh line-editor (ZLE) widgets; a custom strategy for zsh-autosuggestions; zsh's completion system for Tab | zsh-autosuggestions strategy for inline suggestions; completion function for Tab; own widget for F20 |
+| Engine process | Python started per keystroke; resident Python process; resident compiled process (e.g. Rust) | Resident Python process (measured 0.06–0.4 ms per query against 37–46 ms per start) |
+| Shell–engine link | Unix socket via zsh's `zsocket`; a helper program; `coproc` | Unix socket via `zsocket` |
+| Data storage | JSON lines files; SQLite (Python `sqlite3`) | SQLite for the local store; JSON lines kept for the logger and exports |
+| Traditional prediction | Recency, frequency, frecency; Markov and n-gram models; POSIX parsing with learned subcommands | Frecency, previous command and context weights for lines; n-gram over parsed words |
+| Local language model | Qwen2.5-Coder-0.5B, SmolLM2-360M, ~1B models; llama.cpp runtime | Qwen2.5-Coder-0.5B via llama.cpp, provisional until timed on the development laptop |
+| Hosted language model | A commercial model API | Opt-in only, for F20 |
+| Testing and CI | pytest; GitHub Actions on Linux with zsh and bash | Both in use |
+

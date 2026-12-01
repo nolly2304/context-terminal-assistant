@@ -90,3 +90,4 @@ Full comparison and evidence in [technology-selection.md](technology-selection.m
 - **D15 — Parsing: POSIX options plus subcommands learned from history**, with zsh's completion definitions used live where available. Works the same in the replay harness and in the shell.
 - **D16 — Traditional prediction:** whole lines ranked by frecency, previous command and context weights; words by an n-gram model over parsed words.
 - **D17 — AI component: Qwen2.5-Coder-0.5B via llama.cpp (provisional)**, SmolLM2-360M as fallback, confirmed by a speed test on the development laptop in December. Hosted model only as an opt-in for on-request generation.
+- **D18 — Local store: SQLite** (Python's built-in `sqlite3`), with JSON lines kept for the logger and exports (1 Dec 2026).

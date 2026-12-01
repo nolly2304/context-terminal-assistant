@@ -1,6 +1,6 @@
 # Technique and technology selection (Task 4, objective P2)
 
-**Status:** 25 Nov 2026. Each section lists the options, the evidence, and the decision. Scores are 1 (poor) to 3 (good). Decisions are also recorded in [decisions.md](decisions.md) (D13–D17).
+**Status:** 25 Nov 2026. Each section lists the options, the evidence, and the decision. Scores are 1 (poor) to 3 (good). Decisions are also recorded in [decisions.md](decisions.md) (D13–D18).
 
 ## Summary
 
@@ -11,6 +11,7 @@
 | How commands are split into words | POSIX option parsing plus subcommands learned from history; zsh's completion definitions used live where available |
 | Traditional prediction | Whole lines ranked by frecency, the previous command and context weights; words predicted by an n-gram model over parsed words |
 | AI component | Qwen2.5-Coder-0.5B (provisional), run locally with llama.cpp; hosted model only as an opt-in for on-request generation |
+| Local store | SQLite via Python's built-in `sqlite3`; JSON lines kept for the logger and exports |
 
 ## 1. How suggestions appear in zsh
 
@@ -78,6 +79,15 @@ Evidence from Task 3 on KYPO (227 users):
 Published CPU-only tests on an older laptop show ~1B models generating about 19–28 tokens/s and reading prompts at about 80–96 tokens/s, while a 0.6B model generated about 35 tokens/s. Re-ranking must therefore stay small: score only the top 3–5 candidates and reuse the shared context.
 
 **Decision (provisional): L1 through llama.cpp** (via `llama-cpp-python`) inside the resident engine, for re-ranking and on-request generation. L2 is the fallback if L1 misses 300 ms. A hosted model is only an opt-in for on-request generation, never for re-ranking, because of network delay, cost and privacy. Models could not be downloaded in the cloud workspace, so the choice is confirmed by a short test on the development laptop in December: load time, memory, time to re-rank 5 candidates, and time to generate 20 tokens.
+
+## 6. Local store
+
+| Option | Fast lookups by context | Safe with several shells writing at once | Extra dependency | Easy to inspect and export |
+|---|---|---|---|---|
+| JSON lines files (as the logger writes today) | 1 | 2 | 3 | 3 |
+| SQLite via Python's built-in `sqlite3` | 3 | 3 | 3 | 2 |
+
+**Decision: SQLite** for the engine's store (one file, mode 0600), because the engine needs indexed lookups (by prefix, directory, previous command) and several open terminals write at the same time. JSON lines stays as the logger's format and as the export format for the replay harness.
 
 ## Risks introduced
 
