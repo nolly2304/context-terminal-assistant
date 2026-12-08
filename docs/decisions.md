@@ -91,3 +91,8 @@ Full comparison and evidence in [technology-selection.md](technology-selection.m
 - **D16 — Traditional prediction:** whole lines ranked by frecency, previous command and context weights; words by an n-gram model over parsed words.
 - **D17 — AI component: Qwen2.5-Coder-0.5B via llama.cpp (provisional)**, SmolLM2-360M as fallback, confirmed by a speed test on the development laptop in December. Hosted model only as an opt-in for on-request generation.
 - **D18 — Local store: SQLite** (Python's built-in `sqlite3`), with JSON lines kept for the logger and exports (1 Dec 2026).
+
+## D19–D20 — Iteration 1 (8 Dec 2026)
+
+- **D19 — The engine and plugin run on Python 3.9 and need no installation.** macOS ships Python 3.9 with its command line tools, so the engine uses only the standard library and 3.9-compatible syntax, and the plugin runs it from the repository folder. The analysis tools still need Python 3.10.
+- **D20 — Redaction is conservative and tested by seeded secrets.** Patterns cover secret-named options and variables, credentials in URLs, authorisation headers, the `-p` password of mysql, `curl -u`, `sshpass`, `nmcli` Wi-Fi passwords, configuration commands and well-known token formats. Hiding a harmless value is accepted; storing a password is not. Each pattern has a test that must pass.

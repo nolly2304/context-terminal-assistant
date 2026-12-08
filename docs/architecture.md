@@ -54,11 +54,13 @@ One JSON object per line in each direction. Every request carries `op`; unknown 
 | `complete` | `prefix`, `cwd`, `session`, `k` | `candidates` (top k, for Tab) |
 | `record` | `line`, `cwd`, `session`, `host`, `git_branch`, `git_dirty`, `exit`, `t` | `ok` |
 | `generate` | `prefix`, `cwd`, `session` | `command` (F20) |
-| `ping` | — | `version` |
+| `ping` | — | `version`, number of stored commands, paused, excluded directories |
+| `pause`, `resume`, `forget`, `exclude`, `include`, `import` | `dir` or `path` where needed | `ok` (privacy controls used by the `cta` command) |
+| `shutdown` | — | `ok`, then the engine exits |
 
 ## Data store
 
-SQLite file at `~/.local/share/cta/cta.db`, mode 0600, in a directory with mode 0700.
+SQLite file at `~/.local/share/cta/cta.db`, mode 0600, in a directory with mode 0700. The socket is `~/.local/state/cta/ctad.sock`; if that path is longer than a Unix socket allows (about 104 bytes), `$TMPDIR/cta-<uid>/ctad.sock` is used instead.
 
 | Table | Columns |
 |---|---|
