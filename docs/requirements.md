@@ -1,15 +1,14 @@
 # Requirements specification
 
-**Project:** LBS-26-1112 Context-based Terminal Assistant · **Objective:** P1 · **Status:** v0.5, 1 Dec 2026, approved by Jan Springer subject to the amendments below
+**Project:** LBS-26-1112 Context-based Terminal Assistant · **Objective:** P1 · **Status:** v0.6, 8 Dec 2026. v0.5 approved by Jan Springer on 3 Dec; this version makes the minor edits he suggested
 
 Priorities use MoSCoW: **Must** (needed for the project to succeed), **Should** (expected, but the project still succeeds without it), **Could** (only if time allows), **Won't** (out of scope). Each requirement traces to a PDD objective and to a delivery stage (§2). Evidence refers to the [usage-pattern analysis](analysis/usage-patterns.md).
 
-## Changes since v0.4, following the feedback of 26 Nov
+## Changes since v0.5, following the feedback of 3 Dec
 
-1. **Candidate technologies** for P2 are listed in a new §13, including data storage.
-2. **F10 is split** into AI re-ranking (F10, Must) and on-request AI generation (F20, Should), so each can be built and evaluated separately.
-3. **Volunteers are beneficial, not essential**: the project can be fully evaluated on the public datasets and my own logged data (§6, §8).
-4. **The 3 percentage-point target is justified** with figures from Task 3 (§12).
+1. **§13 now records the technology selection as completed.** P2 finished on 25 Nov, so the section is renamed and its last column reads "Decision". The full comparison stays in [technology-selection.md](technology-selection.md).
+2. **F10 stays a Must, with its wording made unambiguous.** Building and evaluating AI re-ranking is a primary objective (P5), so it is required. "Used only if ready" referred to timing on each keystroke (N2), not to the schedule: the AI result is shown only if it arrives within 300 ms, so it never delays the traditional suggestion. If the evaluation finds no improvement, re-ranking ships switched off by default and that is reported as the result.
+3. **Key dates (§2) show the current status**: P1 and P2 complete, Task 5 architecture done, and the next deadlines.
 
 ## 1. Users and situations
 
@@ -34,8 +33,11 @@ Inside the core, only the Must requirements cannot be dropped. Its Should items 
 
 | Key dates | |
 |---|---|
-| P1 requirements agreed | v0.4 sent by 25 Nov (about a week past the planned 13 Nov) |
-| P2 technique and technology selection | 27 Nov |
+| P1 requirements | Complete: v0.4 approved 26 Nov, v0.5 approved 3 Dec (about two weeks past the planned 13 Nov) |
+| P2 technique and technology selection | Complete, 25 Nov ([technology-selection.md](technology-selection.md)) |
+| Task 5 architecture and design | Complete, 1 Dec ([architecture.md](architecture.md)) |
+| Iteration 1 and P3 replay harness | 18 Dec |
+| Interim report | 14 Jan |
 | Heuristic evaluation | 22–26 Feb |
 | User study sessions | 1–19 Mar, before Easter (28 Mar 2027) |
 | Offline evaluation | 1–26 Mar |
@@ -55,7 +57,7 @@ Inside the core, only the Must requirements cannot be dropped. Its Should items 
 | F7 | Predict the next word from the words typed so far with an n-gram language model over command words, e.g. after `nmcli device wifi` suggest `connect` or `list` | Must | Core | P4 |
 | F8 | Context-aware history recall: a better Ctrl+R that ranks past commands by relevance to the current context, using the shell history file and the local store | Should | Core | P4 |
 | F9 | Suggest a likely next command at an empty prompt | Should | Core | P4 |
-| F10 | AI re-ranking: a small language model re-orders the traditional engine's top candidates. It is used only if ready in time (N2) and never delays the traditional suggestion | Must | Core | P5 |
+| F10 | AI re-ranking: a small language model re-orders the traditional engine's top candidates. On each keystroke its result is shown only if it arrives within 300 ms (N2), so it never delays the traditional suggestion. It is built and evaluated in full; if it does not improve results, it ships switched off by default | Must | Core | P5 |
 | F11 | AI component runs locally by default; a hosted model is used only after the user opts in, and only after secrets are redacted | Must | Core | P5 |
 | F12 | Let the user exclude directories or commands from recording, pause recording, and delete all stored data with one command | Must | Core | P6 |
 | F13 | Each predictor and context signal can be switched on or off by configuration, for evaluation | Must | Core | P3, P7 |
@@ -177,11 +179,11 @@ Targets are relative to the baselines measured in Task 3 (§9). All baselines ar
 
 **Why 3 percentage points.** On KYPO, once word-by-word completion is added, the existing ranking methods differ from each other by at most 0.2 pp (not significant), so further gains have to come from better word prediction: the subcommand-aware parser (F6) and the n-gram model (F7). With 227 users, a paired difference of about 0.2–0.3 pp is already statistically detectable, so detection is not the limit; the target is about practical value. 3 pp is a tenth more than the 30% the strongest baseline saves, and on the average KYPO command of 23 characters it is about 0.7 fewer keystrokes per command, which a user would notice. A smaller improvement that is statistically significant is still reported as a positive, but partial, result. The target is not a condition for the project's success (§10).
 
-## 13. Candidate technologies (P2)
+## 13. Technology selection (completed in P2)
 
-Investigated in P2. The comparison, measurements and decisions are in [technology-selection.md](technology-selection.md).
+P2 was completed on 25 Nov. This table summarises the options considered and the decision taken for each component; the comparison, measurements and reasoning are in [technology-selection.md](technology-selection.md).
 
-| Component | Candidates investigated | Outcome of P2 |
+| Component | Options considered | Decision |
 |---|---|---|
 | Shell integration | Own zsh line-editor (ZLE) widgets; a custom strategy for zsh-autosuggestions; zsh's completion system for Tab | zsh-autosuggestions strategy for inline suggestions; completion function for Tab; own widget for F20 |
 | Engine process | Python started per keystroke; resident Python process; resident compiled process (e.g. Rust) | Resident Python process (measured 0.06–0.4 ms per query against 37–46 ms per start) |
