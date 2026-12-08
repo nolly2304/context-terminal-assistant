@@ -1,6 +1,6 @@
 # Participant information sheet
 
-**Study:** A context-based terminal assistant · **Version** 1.0, 1 December 2026
+**Study:** A context-based terminal assistant · **Version** 1.1, 8 December 2026
 
 **Researcher:** Oluwapelumi (Lumi) Adunola, final-year BSc Computer Science student, University of Hull · Oluwapelumi-Oluwaseyifunmi.Adunola-2022@hull.ac.uk  
 **Supervisor:** Jan Springer, Computer Science, University of Hull · j.p.springer@hull.ac.uk
@@ -9,7 +9,7 @@ You are invited to take part in a student research project. Please read this she
 
 ## What is the project about?
 
-I am building a terminal assistant that suggests commands as you type, learning from your own command history and context (for example, the folder you are in). The study tests how much typing it saves and whether people find it useful. The project is part of my degree and has no external funding.
+I am building a terminal assistant that suggests commands as you type, learning from your own command history and context (for example, the folder you are in). The study tests how much typing it saves and whether people find it useful. The study is part of my final-year project for a BSc in Computer Science at the University of Hull, and has no external funding.
 
 ## Why have I been asked?
 
@@ -39,6 +39,8 @@ Your commands never leave your computer, and I never see them.
 3. The test computer records your keystrokes and task times on that practice account only.
 4. You fill in a short questionnaire (about 10 minutes).
 
+**About the questionnaire.** Both parts end with the same questionnaire. Its first ten questions are the System Usability Scale, a standard, widely used set of questions that measures how easy a system is to use. A few more questions ask how useful the suggestions were, and two ask for comments.
+
 ## What are the possible benefits?
 
 There is no payment or direct benefit. Data volunteers can keep using the assistant if they find it useful. Your participation helps evaluate a new tool.
@@ -54,7 +56,8 @@ There is no payment or direct benefit. Data volunteers can keep using the assist
 - Your signed consent form is the only document linking your name to your code. It is stored separately and securely on university-approved storage.
 - Results are reported in my project reports only in summary form, so no individual can be identified. Nothing you provide is published in the project's public code repository.
 - Data volunteers keep their own logs until the project ends (May 2027) in case the evaluation tool needs to be rerun, and then delete them.
-- All study data and consent forms are deleted by **30 September 2027**.
+- Questionnaire answers are stored with your participant code, never your name, alongside the other study data.
+- All study data, including questionnaire answers, and all consent forms are deleted by **30 September 2027**.
 - The University of Hull's research participant privacy notice explains your data protection rights: https://www.hull.ac.uk/choose-hull/university-and-region/key-documents/docs/quality/research-participant-privacy-notice.pdf
 
 ## Can I withdraw?

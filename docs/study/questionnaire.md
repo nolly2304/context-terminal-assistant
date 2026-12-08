@@ -1,6 +1,6 @@
 # Questionnaire
 
-**Study:** A context-based terminal assistant · **Version** 1.0, 1 December 2026 · Participant code: ..................
+**Study:** A context-based terminal assistant · **Version** 1.1, 8 December 2026 · Participant code: ..................
 
 Please answer based on your experience of the assistant. There are no right or wrong answers.
 
