@@ -57,6 +57,11 @@ def default_path() -> Path:
 
 class Store:
     def __init__(self, path: str | Path | None = None) -> None:
+        if str(path) == ":memory:":  # used by the replay harness: nothing touches the disk
+            self.path = Path(":memory:")
+            self.db = sqlite3.connect(":memory:", check_same_thread=False)
+            self.db.executescript(SCHEMA)
+            return
         self.path = Path(path) if path else default_path()
         self.path.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
         if not self.path.exists():
