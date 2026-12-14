@@ -36,7 +36,7 @@
 1. The user types a character. zsh-autosuggestions calls the `cta` strategy in a background subshell, so typing never waits.
 2. The strategy sends `{"op":"suggest","prefix":"nmcli dev","cwd":"…","session":"…"}` over the socket with `zsocket` (measured: 0.4 ms round trip).
 3. The engine parses the prefix, gets whole-line candidates (ranked by frecency, previous command and context) and a word completion from the n-gram model, picks the best continuation, and replies `{"suggestion":"nmcli device wifi list"}`.
-4. The plugin shows the rest in grey. The user accepts it all, accepts one word, or keeps typing.
+4. The plugin shows the rest in colour, with up to five alternatives listed under the command line. The user presses Tab to accept it (a long one in two parts), Down and Up to choose another, or keeps typing.
 
 **AI re-ranking (F10)** runs in a background thread inside the engine and never delays step 3. Its ordering for the current prefix is used from the next request once ready. Replacing a suggestion that is already on screen is investigated in Iteration 3. **AI generation (F20)** is a separate request, sent only when the user presses its key.
 
@@ -51,7 +51,7 @@ One JSON object per line in each direction. Every request carries `op`; unknown 
 | `op` | Request fields | Reply |
 |---|---|---|
 | `suggest` | `prefix`, `cwd`, `session` | `suggestion` (may be empty) |
-| `complete` | `prefix`, `cwd`, `session`, `k` | `candidates` (top k, for Tab) |
+| `complete` | `prefix`, `cwd`, `session`, `k` | `lines` and `candidates` (top k, for the list under the command line) |
 | `record` | `line`, `cwd`, `session`, `host`, `git_branch`, `git_dirty`, `exit`, `t` | `ok` |
 | `generate` | `prefix`, `cwd`, `session` | `command` (F20) |
 | `ping` | — | `version`, number of stored commands, paused, excluded directories |

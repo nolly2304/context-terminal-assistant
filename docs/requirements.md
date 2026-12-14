@@ -50,8 +50,8 @@ Inside the core, only the Must requirements cannot be dropped. Its Should items 
 |---|---|---|---|---|
 | F1 | Record each command with its context (§7) into a local store as it is run, using zsh's `preexec` and `precmd` hooks | Must | Core | P6 |
 | F2 | Show the best suggestion inline, greyed out after the cursor, as the user types, through zsh's line editor (ZLE) | Must | Core | P6 |
-| F3 | List the top candidates through Tab completion (zsh's completion system) and a key binding | Should | Core | P6 |
-| F4 | Accept a suggestion only with an explicit key; never run anything automatically | Must | Core | P6 |
+| F3 | List the top candidates (up to five) under the command line as the user types; Down and Up choose one, Tab accepts it (D21) | Should | Core | P6 |
+| F4 | Accept a suggestion only with an explicit key (Tab, or the right arrow); a long suggestion can be accepted in two parts; never run anything automatically (D21) | Must | Core | P6 |
 | F5 | Suggest whole command lines that match what has been typed | Must | Core | P4 |
 | F6 | Complete the current word (program, subcommand, option or argument). POSIX utility syntax separates options from operands, e.g. `ls -la /tmp` is options `-la` and operand `/tmp`. Tools with their own subcommand grammar (`nmcli`, `git`, `docker`) also need subcommand awareness, taken from zsh's completion definitions and from the subcommands seen in history: `nmcli dev wifi list` is subcommand `device` (abbreviated, which nmcli itself accepts), then object `wifi` and action `list` | Must | Core | P4 |
 | F7 | Predict the next word from the words typed so far with an n-gram language model over command words, e.g. after `nmcli device wifi` suggest `connect` or `list` | Must | Core | P4 |

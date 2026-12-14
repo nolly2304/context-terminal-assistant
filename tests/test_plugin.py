@@ -73,3 +73,18 @@ echo still-works
 _zsh_autosuggest_strategy_cta 'ec'; print -r -- "S:[$suggestion]"
 """, CTA_PYTHON="false")
     assert "still-works" in out and "S:[]" in out
+
+
+def test_tab_accepts_long_suggestions_in_two_parts(tmp_path):
+    # __cta_chunk is the rule one Tab press follows; checked on the suggested remainder.
+    out = _zsh(tmp_path, tmp_path / "missing.sock", r"""
+for rest in ' status' ' commit -m "fix parser"' ' compose logs -f web | grep error' \
+            ' -la /var/log/nginx /tmp /home' 'tus -s && git push origin main'; do
+    __cta_chunk "$rest"; print -r -- "[$REPLY]"
+done
+""", CTA_PYTHON="false")
+    assert "[ status]" in out                          # short: all at once
+    assert '[ commit -m "fix parser"]' in out          # three words: all at once
+    assert "[ compose logs -f web]" in out             # stops before the pipe
+    assert "[ -la /var/log/nginx]" in out             # no operator: about halfway
+    assert "[tus -s]" in out                           # stops before &&

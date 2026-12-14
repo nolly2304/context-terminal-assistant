@@ -55,7 +55,15 @@ source /path/to/zsh-autosuggestions/zsh-autosuggestions.zsh
 source /path/to/context-terminal-assistant/plugin/cta.plugin.zsh
 ```
 
-Open a new terminal. The engine starts in the background, records each command with its context, and suggests the rest of the line in grey as you type; press → to accept. Then:
+Open a new terminal. The engine starts in the background, records each command with its context, and suggests the rest of the line as you type:
+
+| Key | What it does |
+|---|---|
+| Tab | Accept the suggestion. A long one is accepted in two parts: press Tab again for the rest. With no suggestion, Tab completes as usual |
+| ↓ / ↑ | Choose another suggestion from the list under the command line |
+| → | Accept the whole suggestion at once |
+
+Then:
 
 ```sh
 cta import          # learn from your existing ~/.zsh_history (passwords removed)

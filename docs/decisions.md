@@ -96,3 +96,13 @@ Full comparison and evidence in [technology-selection.md](technology-selection.m
 
 - **D19 — The engine and plugin run on Python 3.9 and need no installation.** macOS ships Python 3.9 with its command line tools, so the engine uses only the standard library and 3.9-compatible syntax, and the plugin runs it from the repository folder. The analysis tools still need Python 3.10.
 - **D20 — Redaction is conservative and tested by seeded secrets.** Patterns cover secret-named options and variables, credentials in URLs, authorisation headers, the `-p` password of mysql, `curl -u`, `sshpass`, `nmcli` Wi-Fi passwords, configuration commands and well-known token formats. Hiding a harmless value is accepted; storing a password is not. Each pattern has a test that must pass.
+
+## D21 — How suggestions are shown and accepted (14 Dec 2026, after the supervisor meeting of 10 Dec)
+
+The supervisor asked for three changes after seeing the demo, all adopted:
+
+- **Tab accepts the suggestion**, because that is what most people expect. With no suggestion, Tab completes as usual (file names, options). The right arrow still accepts the whole suggestion.
+- **A list of up to five suggestions under the command line**, so that typing `git ` shows the user's usual continuations (`git status`, `git add .`, `git commit -m …`) rather than one. Down and Up choose one; Tab accepts it. Up and Down keep their usual history behaviour when no list is shown. The list uses the engine's `complete` request.
+- **Long suggestions are accepted in two parts.** One Tab accepts up to three words at once; a longer suggestion stops before its first `|`, `&&`, `||` or `;`, or else about halfway, and a second Tab accepts the rest. The user can stop after the first part and type their own ending.
+
+The supervisor also asked for suggestions that are easy to see on any terminal and theme. The default colour is now cyan, which reads on light and dark backgrounds, unless the user has chosen their own (`CTA_SUGGEST_STYLE`). Because the assistant lives in zsh rather than in a terminal application, it behaves the same in macOS Terminal, iTerm2 and Linux terminals.
