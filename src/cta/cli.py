@@ -6,6 +6,7 @@
     cta forget                    delete every stored command (asks first)
     cta import [FILE]             import ~/.zsh_history (default) or another history file
     cta suggest PREFIX            show what the engine would suggest
+    cta replay [OPTIONS]          measure keystrokes saved on your own history (cta.replay)
 """
 
 from __future__ import annotations
@@ -90,6 +91,12 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("file", nargs="?", default=str(Path.home() / ".zsh_history"))
     p = sub.add_parser("suggest", help="show the suggestion for a typed prefix")
     p.add_argument("prefix")
+    sub.add_parser("replay", add_help=False,
+                   help="measure keystrokes saved on your own history (numbers only)")
+    argv = sys.argv[1:] if argv is None else argv
+    if argv[:1] == ["replay"]:
+        from cta import replay
+        return replay.main(argv[1:])
     args = ap.parse_args(argv)
 
     try:
