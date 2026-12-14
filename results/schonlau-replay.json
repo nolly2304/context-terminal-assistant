@@ -1,0 +1,190 @@
+{
+  "harness_version": "1.0.0",
+  "cta_version": "0.1.0",
+  "created": "2026-12-14T17:34:38+00:00",
+  "dataset": {
+    "name": "schonlau",
+    "users": 50,
+    "commands": 726900
+  },
+  "simulation": {
+    "modes": [
+      "whole",
+      "tab"
+    ],
+    "list_size": 5,
+    "user": "attentive: accepts only correct text that saves keys"
+  },
+  "keystroke_savings": {
+    "engine": {
+      "whole": {
+        "mean": 0.4708,
+        "ci95": [
+          0.4516,
+          0.49
+        ],
+        "users": 50
+      },
+      "tab": {
+        "mean": 0.4714,
+        "ci95": [
+          0.4522,
+          0.4905
+        ],
+        "users": 50
+      }
+    },
+    "recency": {
+      "whole": {
+        "mean": 0.4659,
+        "ci95": [
+          0.4465,
+          0.4853
+        ],
+        "users": 50
+      },
+      "tab": {
+        "mean": 0.4691,
+        "ci95": [
+          0.4497,
+          0.4886
+        ],
+        "users": 50
+      }
+    },
+    "match_prev_cmd": {
+      "whole": {
+        "mean": 0.5217,
+        "ci95": [
+          0.5033,
+          0.54
+        ],
+        "users": 50
+      },
+      "tab": {
+        "mean": 0.5245,
+        "ci95": [
+          0.5061,
+          0.5429
+        ],
+        "users": 50
+      }
+    },
+    "frecency": {
+      "whole": {
+        "mean": 0.4708,
+        "ci95": [
+          0.4516,
+          0.49
+        ],
+        "users": 50
+      },
+      "tab": {
+        "mean": 0.4714,
+        "ci95": [
+          0.4522,
+          0.4905
+        ],
+        "users": 50
+      }
+    },
+    "markov1": {
+      "whole": {
+        "mean": 0.5253,
+        "ci95": [
+          0.5065,
+          0.544
+        ],
+        "users": 50
+      },
+      "tab": {
+        "mean": 0.5272,
+        "ci95": [
+          0.5085,
+          0.5459
+        ],
+        "users": 50
+      }
+    }
+  },
+  "difference_from_recency": {
+    "engine": {
+      "whole": {
+        "mean": 0.0049,
+        "ci95": [
+          0.0026,
+          0.0072
+        ],
+        "users": 50
+      },
+      "tab": {
+        "mean": 0.0022,
+        "ci95": [
+          -0.0,
+          0.0044
+        ],
+        "users": 50
+      }
+    },
+    "match_prev_cmd": {
+      "whole": {
+        "mean": 0.0558,
+        "ci95": [
+          0.0483,
+          0.0633
+        ],
+        "users": 50
+      },
+      "tab": {
+        "mean": 0.0554,
+        "ci95": [
+          0.0484,
+          0.0623
+        ],
+        "users": 50
+      }
+    },
+    "frecency": {
+      "whole": {
+        "mean": 0.0049,
+        "ci95": [
+          0.0026,
+          0.0072
+        ],
+        "users": 50
+      },
+      "tab": {
+        "mean": 0.0022,
+        "ci95": [
+          -0.0,
+          0.0044
+        ],
+        "users": 50
+      }
+    },
+    "markov1": {
+      "whole": {
+        "mean": 0.0594,
+        "ci95": [
+          0.0518,
+          0.0669
+        ],
+        "users": 50
+      },
+      "tab": {
+        "mean": 0.0581,
+        "ci95": [
+          0.0512,
+          0.065
+        ],
+        "users": 50
+      }
+    }
+  },
+  "engine_latency_ms": {
+    "median": 0.003,
+    "p95": 0.024,
+    "requests": 1792109,
+    "note": "engine core only; the socket adds about 0.06 to 0.4 ms"
+  }
+}

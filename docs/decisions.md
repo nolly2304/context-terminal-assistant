@@ -106,3 +106,7 @@ The supervisor asked for three changes after seeing the demo, all adopted:
 - **Long suggestions are accepted in two parts.** One Tab accepts up to three words at once; a longer suggestion stops before its first `|`, `&&`, `||` or `;`, or else about halfway, and a second Tab accepts the rest. The user can stop after the first part and type their own ending.
 
 The supervisor also asked for suggestions that are easy to see on any terminal and theme. The default colour is now cyan, which reads on light and dark backgrounds, unless the user has chosen their own (`CTA_SUGGEST_STYLE`). Because the assistant lives in zsh rather than in a terminal application, it behaves the same in macOS Terminal, iTerm2 and Linux terminals.
+
+## D22 — The replay harness is the yardstick for every later result (14 Dec 2026)
+
+From iteration 2 onwards, keystroke savings are measured with the replay harness ([evaluation/replay.md](evaluation/replay.md)), in the `tab` mode that matches the cta interface, rather than with the analysis simulation used for the requirements. The harness drives the real engine through the same requests as the zsh plugin, shows nothing at an empty prompt, and accepts only parts of real suggestions, so engine and baselines are compared under one interface. The P4 target stays relative (+3 points over the strongest baseline); on KYPO that baseline is 24.5%, so the target is 27.5%. Every results file records the harness version, so a change to the harness cannot silently change earlier results.

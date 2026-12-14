@@ -10,7 +10,7 @@ A terminal assistant that suggests commands as you type, for zsh on Linux first,
 |---|---|---|---|
 | Usage-pattern analysis and requirements | P1 | 13 Nov 2026 | [Analysis](docs/analysis/usage-patterns.md) done; [requirements](docs/requirements.md) approved (v0.6) |
 | Technique and technology selection | P2 | 27 Nov 2026 | Done: [technology selection](docs/technology-selection.md), [architecture](docs/architecture.md) |
-| Evaluation dataset and replay harness | P3 | 18 Dec 2026 | In progress |
+| Evaluation dataset and replay harness | P3 | 18 Dec 2026 | Done: [replay harness](docs/evaluation/replay.md) |
 | Traditional prediction engine | P4 | 5 Feb 2027 | Not started |
 | AI component and hybrid ranking | P5 | 19 Feb 2027 | Not started |
 | Shell integration and privacy controls | P6 | 26 Feb 2027 | Iteration 1: recording, inline suggestions and privacy commands working |
@@ -28,7 +28,8 @@ plugin/             the zsh plugin
 tests/              unit tests, run by CI on every push
 scripts/            dataset download helpers and the context loggers (zsh and bash)
 bench/              performance measurements (e.g. engine latency)
-docs/               requirements, analysis, decisions, technology selection, architecture
+docs/               requirements, analysis, decisions, technology selection, architecture, evaluation, demo script
+results/            replay results (summary numbers only)
 docs/study/         blank information sheet, consent form and questionnaire (signed forms are never stored here)
 retros/             a short retrospective at the end of each two-week iteration
 data/               local datasets only — ignored by Git, never committed
@@ -71,6 +72,7 @@ cta status          # is it running, how many commands it holds
 cta pause / resume  # stop or restart recording
 cta exclude [DIR]   # never record in DIR (default: the current directory)
 cta forget          # delete everything it has recorded
+cta replay          # measure keystrokes saved on your own history (results file: numbers only)
 ```
 
 Commands typed with a leading space are never recorded. Secrets (passwords in options, tokens, keys, credentials in URLs) are removed before anything is stored. Everything stays in `~/.local/share/cta/cta.db`, readable only by you.
