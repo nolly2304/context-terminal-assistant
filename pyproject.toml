@@ -7,7 +7,7 @@ name = "cta"
 version = "0.1.0"
 description = "Context-based Terminal Assistant (Honours Stage Project LBS-26-1112)"
 readme = "README.md"
-requires-python = ">=3.10"
+requires-python = ">=3.9"
 authors = [{ name = "Oluwapelumi Adunola" }]
 dependencies = []
 
@@ -26,7 +26,7 @@ testpaths = ["tests"]
 
 [tool.ruff]
 line-length = 100
-target-version = "py310"
+target-version = "py39"
 
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "B", "UP"]

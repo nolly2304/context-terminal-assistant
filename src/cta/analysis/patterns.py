@@ -54,7 +54,9 @@ def summarise(values: Sequence[float], clip: bool = True) -> Summary:
 
 def paired_difference(a: Sequence[float], b: Sequence[float]) -> Summary:
     """Mean per-user difference ``a - b`` with a 95% CI. Significant if the CI excludes 0."""
-    pairs = [(x, y) for x, y in zip(a, b, strict=True) if not (math.isnan(x) or math.isnan(y))]
+    if len(a) != len(b):
+        raise ValueError("paired values must have the same length")
+    pairs = [(x, y) for x, y in zip(a, b) if not (math.isnan(x) or math.isnan(y))]
     return summarise([x - y for x, y in pairs], clip=False)
 
 

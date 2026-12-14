@@ -94,7 +94,7 @@ Full comparison and evidence in [technology-selection.md](technology-selection.m
 
 ## D19–D20 — Iteration 1 (8 Dec 2026)
 
-- **D19 — The engine and plugin run on Python 3.9 and need no installation.** macOS ships Python 3.9 with its command line tools, so the engine uses only the standard library and 3.9-compatible syntax, and the plugin runs it from the repository folder. The analysis tools still need Python 3.10.
+- **D19 — Everything runs on Python 3.9 and the assistant needs no installation.** macOS ships Python 3.9 with its command line tools, so the code uses only the standard library and 3.9-compatible syntax (extended to the analysis tools on 14 Dec, so volunteers can run the replay harness on a Mac), and the plugin runs the engine from the repository folder. CI tests on Python 3.9 and 3.12.
 - **D20 — Redaction is conservative and tested by seeded secrets.** Patterns cover secret-named options and variables, credentials in URLs, authorisation headers, the `-p` password of mysql, `curl -u`, `sshpass`, `nmcli` Wi-Fi passwords, configuration commands and well-known token formats. Hiding a harmless value is accepted; storing a password is not. Each pattern has a test that must pass.
 
 ## D21 — How suggestions are shown and accepted (14 Dec 2026, after the supervisor meeting of 10 Dec)
