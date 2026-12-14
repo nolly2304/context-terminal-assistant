@@ -85,6 +85,18 @@ def test_engine_records_redacts_and_suggests(tmp_path):
     assert [c.line for c in e.store.commands()][-1] == f"mysql -u r -p{MASK}"
 
 
+def test_complete_lists_the_top_distinct_continuations(tmp_path):
+    e = _engine(tmp_path)
+    for line in ["git status", "git add .", "git status", "git commit -m 'x'", "git status",
+                 "git add .", "ls"]:
+        e.handle({"op": "record", "line": line})
+    r = e.handle({"op": "complete", "prefix": "git ", "k": 2})
+    assert r["candidates"] == ["git status", "git add ."]
+    assert r["lines"] == "git status\ngit add ."
+    assert list(r)[0] == "lines"  # the plugin relies on this order
+    assert e.handle({"op": "complete", "prefix": ""})["candidates"] == []
+
+
 def test_engine_learns_again_after_restart(tmp_path):
     e = _engine(tmp_path)
     e.handle({"op": "record", "line": "make test"})

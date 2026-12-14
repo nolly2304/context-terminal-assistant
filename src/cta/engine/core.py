@@ -103,6 +103,23 @@ class Engine:
                 return {"suggestion": c}
         return {"suggestion": ""}
 
+    def op_complete(self, req: dict[str, Any]) -> dict[str, Any]:
+        """The top ``k`` distinct lines that continue ``prefix``, for the dropdown list.
+
+        ``lines`` repeats them joined by newlines, first in the reply, so the zsh plugin can
+        read them without a JSON parser (no candidate ever contains a newline).
+        """
+        prefix = str(req.get("prefix", ""))
+        k = max(1, min(int(req.get("k", 5)), 20))
+        found: list[str] = []
+        if prefix.strip():
+            for c in self._ranked():
+                if c.startswith(prefix) and c != prefix:
+                    found.append(c)
+                    if len(found) == k:
+                        break
+        return {"lines": "\n".join(found), "candidates": found}
+
     def op_pause(self, req: dict[str, Any]) -> dict[str, Any]:
         self.store.set("paused", "1")
         return {"ok": True, "paused": True}
